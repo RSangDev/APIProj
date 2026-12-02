@@ -7,8 +7,10 @@ import com.sun.net.httpserver.HttpServer;
 
 import java.net.InetSocketAddress;
 
-public class Main {
-    public static void main(String[] args) throws Exception {
+public class Main 
+{
+    public static void main(String[] args) throws Exception 
+    {
         int porta = AppConfig.getInstance().getPorta();
         FreteFacade facade = new FreteFacade();
 

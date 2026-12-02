@@ -13,25 +13,34 @@ import java.util.stream.Collectors;
  * validação, cálculo, arredondamento e configuração.
  * A camada HTTP só conhece esta classe.
  */
-public class FreteFacade {
+public class FreteFacade 
+{
 
-    public record Resultado(String tipo, double valor, String moeda) {}
+    public record Resultado(String tipo, double valor, String moeda) 
+    {
+    	
+    }
 
     private final Map<String, FreteStrategy> estrategias;
 
-    public FreteFacade() {
+    public FreteFacade() 
+    {
         this.estrategias = List.<FreteStrategy>of(
                 new FreteEconomico(), new FreteExpresso(), new FreteRetirada())
             .stream()
             .collect(Collectors.toMap(FreteStrategy::tipo, Function.identity()));
     }
 
-    public Resultado calcular(String tipo, double pesoKg, double distanciaKm) {
-        if (pesoKg <= 0 || distanciaKm < 0) {
+    public Resultado calcular(String tipo, double pesoKg, double distanciaKm) 
+    {
+        if (pesoKg <= 0 || distanciaKm < 0) 
+        {
             throw new IllegalArgumentException("peso deve ser > 0 e distancia >= 0");
         }
         FreteStrategy strategy = estrategias.get(tipo == null ? "" : tipo.toLowerCase());
-        if (strategy == null) {
+        
+        if (strategy == null) 
+        {
             throw new IllegalArgumentException(
                 "tipo invalido. Opcoes: " + String.join(", ", tiposDisponiveis()));
         }
@@ -39,7 +48,8 @@ public class FreteFacade {
         return new Resultado(strategy.tipo(), valor, AppConfig.getInstance().getMoeda());
     }
 
-    public List<String> tiposDisponiveis() {
+    public List<String> tiposDisponiveis() 
+    {
         return estrategias.keySet().stream().sorted().toList();
     }
 }

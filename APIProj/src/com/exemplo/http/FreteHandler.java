@@ -11,15 +11,21 @@ import java.util.Locale;
 import java.util.Map;
 
 /** GET /frete?tipo=expresso&peso=2.5&distancia=300 */
-public class FreteHandler implements HttpHandler {
+public class FreteHandler implements HttpHandler 
+{
 
     private final FreteFacade facade;
 
-    public FreteHandler(FreteFacade facade) { this.facade = facade; }
+    public FreteHandler(FreteFacade facade) 
+    { 
+    	this.facade = facade;
+    }
 
     @Override
-    public void handle(HttpExchange ex) throws IOException {
-        if (!"GET".equals(ex.getRequestMethod())) {
+    public void handle(HttpExchange ex) throws IOException 
+    {
+        if (!"GET".equals(ex.getRequestMethod())) 
+        {
             responder(ex, 405, "{\"erro\":\"metodo nao permitido\"}");
             return;
         }
@@ -38,17 +44,20 @@ public class FreteHandler implements HttpHandler {
         }
     }
 
-    private Map<String, String> parseQuery(String raw) {
+    private Map<String, String> parseQuery(String raw) 
+    {
         Map<String, String> map = new HashMap<>();
         if (raw == null) return map;
-        for (String par : raw.split("&")) {
+        for (String par : raw.split("&")) 
+        {
             String[] kv = par.split("=", 2);
             if (kv.length == 2) map.put(kv[0], kv[1]);
         }
         return map;
     }
 
-    private static void responder(HttpExchange ex, int status, String json) throws IOException {
+    private static void responder(HttpExchange ex, int status, String json) throws IOException 
+    {
         byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
         ex.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
         ex.sendResponseHeaders(status, bytes.length);
